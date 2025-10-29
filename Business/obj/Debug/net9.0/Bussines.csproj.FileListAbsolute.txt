@@ -1,0 +1,5 @@
+C:\Users\jsola\Desktop\Security Model\Security Model\Bussines\obj\Debug\net9.0\Bussines.csproj.AssemblyReference.cache
+C:\Users\jsola\Desktop\Security Model\Security Model\Bussines\obj\Debug\net9.0\Bussines.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jsola\Desktop\Security Model\Security Model\Bussines\obj\Debug\net9.0\Bussines.AssemblyInfoInputs.cache
+C:\Users\jsola\Desktop\Security Model\Security Model\Bussines\obj\Debug\net9.0\Bussines.AssemblyInfo.cs
+C:\Users\jsola\Desktop\Security Model\Security Model\Bussines\obj\Debug\net9.0\Bussines.csproj.CoreCompileInputs.cache
