@@ -1,14 +1,22 @@
 namespace Business.Interfaces.Base;
 
+using Entity.Dto;
 using Entity.Model;
 
-public interface IBaseBusiness<T> where T : Base
+/// <summary>
+/// Interfaz base para la capa de negocio con soporte para DTOs
+/// T = Entidad de base de datos
+/// D = DTO (Data Transfer Object)
+/// </summary>
+public interface IBaseBusiness<T, D>
+    where T : Base
+    where D : BaseDto
 {
-    Task<IEnumerable<T>> GetAllAsync();
-    Task<T> GetByIdAsync(int id);
-    Task CreateAsync(T entity);
-    Task UpdateAsync(T entity);
-    Task PatchAsync(int id, T entity);
+    Task<IEnumerable<D>> GetAllAsync();
+    Task<D> GetByIdAsync(int id);
+    Task<D> CreateAsync(D dto);
+    Task UpdateAsync(int id, D dto);
+    Task PatchAsync(int id, D dto);
     Task DeleteLogicAsync(int id);
     Task DeletePermanentAsync(int id);
 }

@@ -1,14 +1,22 @@
 namespace Data.Interfaces.Base;
 
+using Entity.Dto;
 using Entity.Model;
 
-public interface IBaseData<T> where T : Base
+/// <summary>
+/// Interfaz base para operaciones CRUD genéricas con soporte para DTOs
+/// T = Entidad de base de datos
+/// D = DTO (Data Transfer Object)
+/// </summary>
+public interface IBaseData<T, D>
+    where T : Base
+    where D : BaseDto
 {
-    Task<T> GetByIdAsync(int id);
-    Task<IEnumerable<T>> GetAllAsync();
-    Task CreateAsync(T entity);
-    Task UpdateAsync(T entity);
-    Task PatchAsync(int id, T entity);
+    Task<D> GetByIdAsync(int id);
+    Task<IEnumerable<D>> GetAllAsync();
+    Task<D> CreateAsync(D dto);
+    Task UpdateAsync(int id, D dto);
+    Task PatchAsync(int id, D dto);
     Task DeleteLogicAsync(int id);
     Task DeletePermanentAsync(int id);
 }

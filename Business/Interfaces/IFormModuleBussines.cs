@@ -1,9 +1,9 @@
+namespace Business.Interfaces;
+
 using Business.Interfaces.Base;
+using Entity.Dto;
 using Entity.Model;
 
-namespace Business.Interfaces
+public interface IFormModuleBusiness : IBaseBusiness<FormModule, FormModuleDto>
 {
-    public interface IFormModuleBusiness : IBaseBusiness<FormModule>
-    {
-    }
 }

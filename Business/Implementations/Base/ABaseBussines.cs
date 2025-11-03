@@ -2,37 +2,42 @@ namespace Business.Implementations.Base;
 
 using Business.Interfaces.Base;
 using Data.Interfaces.Base;
+using Entity.Dto;
 using Entity.Model;
 
 /// <summary>
-/// Clase abstracta que define la estructura b·sica de la capa de negocio.
-/// Permite extender comportamiento genÈrico sin modificar las implementaciones concretas.
+/// Clase abstracta que define la estructura b√°sica de la capa de negocio con soporte para DTOs.
+/// Permite extender comportamiento gen√©rico sin modificar las implementaciones concretas.
+/// T = Entidad de base de datos
+/// D = DTO (Data Transfer Object)
 /// </summary>
-public abstract class ABaseBusiness<T> : IBaseBusiness<T> where T : Base
+public abstract class ABaseBusiness<T, D> : IBaseBusiness<T, D>
+    where T : Base
+    where D : BaseDto
 {
-    protected readonly IBaseData<T> _data;
+    protected readonly IBaseData<T, D> _data;
 
-    protected ABaseBusiness(IBaseData<T> data)
+    protected ABaseBusiness(IBaseData<T, D> data)
     {
         _data = data;
     }
 
     /// <summary>Obtiene todos los registros de la entidad.</summary>
-    public abstract Task<IEnumerable<T>> GetAllAsync();
+    public abstract Task<IEnumerable<D>> GetAllAsync();
 
     /// <summary>Obtiene una entidad por su Id.</summary>
-    public abstract Task<T> GetByIdAsync(int id);
+    public abstract Task<D> GetByIdAsync(int id);
 
     /// <summary>Crea una nueva entidad.</summary>
-    public abstract Task CreateAsync(T entity);
+    public abstract Task<D> CreateAsync(D dto);
 
     /// <summary>Actualiza una entidad existente.</summary>
-    public abstract Task UpdateAsync(T entity);
+    public abstract Task UpdateAsync(int id, D dto);
 
     /// <summary>Actualiza parcialmente una entidad existente.</summary>
-    public abstract Task PatchAsync(int id, T entity);
+    public abstract Task PatchAsync(int id, D dto);
 
-    /// <summary>Elimina lÛgicamente una entidad (soft delete).</summary>
+    /// <summary>Elimina l√≥gicamente una entidad (soft delete).</summary>
     public abstract Task DeleteLogicAsync(int id);
 
     /// <summary>Elimina permanentemente una entidad.</summary>

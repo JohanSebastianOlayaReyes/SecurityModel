@@ -1,8 +1,8 @@
-﻿namespace Entity.Model
+﻿namespace Entity.Dto
 {
-    public class FormModuleDto : Base
+    public class FormModuleDto : BaseDto
     {
-        public  int FormId { get; set; }
-        public  int ModuleId { get; set; }
+        public int FormId { get; set; }
+        public int ModuleId { get; set; }
     }
 }

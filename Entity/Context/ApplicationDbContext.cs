@@ -13,7 +13,7 @@ namespace Entity.Context
         {
 
         }
-            //entidades principales 
+            //entidades principales
             public DbSet<Form> forms { get; set; }
             public DbSet<FormModule> formModules { get; set; }
             public DbSet<Module> modules { get; set; }
@@ -23,6 +23,7 @@ namespace Entity.Context
             public DbSet<RolFormPermission> rolFormPermissions { get; set; }
             public DbSet<User> users { get; set; }
             public DbSet<UserRol> userrols { get; set; }
+            public DbSet<RefreshToken> RefreshTokens { get; set; }
 
         //sobreescribiendo metodo de EntityFrameworkCore
 
@@ -37,19 +38,21 @@ namespace Entity.Context
             .WithOne(p => p.users)
             .HasForeignKey<User>(u => u.PersonId);//llave foranea 
 
-            //Relaccion de mucho a muchos  
+            //Relaccion de mucho a muchos
             modelBuilder.Entity<UserRol>()
-            .HasKey(ur => new { ur.UserId, ur.RolId }); // llave compuesta 
+            .HasKey(ur => new { ur.UserId, ur.RolId }); // llave compuesta
 
             modelBuilder.Entity<UserRol>()
             .HasOne(ur => ur.user)
             .WithMany(U => U.userrols)
-            .HasForeignKey(Ur => Ur.UserId);
+            .HasForeignKey(Ur => Ur.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<UserRol>()
             .HasOne(ur => ur.rol)
             .WithMany(r => r.userrols)
-            .HasForeignKey(ur => ur.RolId);
+            .HasForeignKey(ur => ur.RolId)
+            .OnDelete(DeleteBehavior.Restrict);
 
             //relcion de mucho a muchos (N-N-N)
             modelBuilder.Entity<RolFormPermission>()
@@ -58,31 +61,42 @@ namespace Entity.Context
             modelBuilder.Entity<RolFormPermission>()
             .HasOne(rfp => rfp.rol)
             .WithMany(r => r.rolFormPermissions)
-            .HasForeignKey(rfp => rfp.RolId);
+            .HasForeignKey(rfp => rfp.RolId)
+            .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<RolFormPermission>()
             .HasOne(rfp => rfp.form)
             .WithMany(f => f.rolFormPermissions)
-            .HasForeignKey(rfp => rfp.FormId);
+            .HasForeignKey(rfp => rfp.FormId)
+            .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<RolFormPermission>()
             .HasOne(rfp => rfp.permission)
             .WithMany(p => p.rolFormPermissions)
-            .HasForeignKey(rfp => rfp.PermissionId);
+            .HasForeignKey(rfp => rfp.PermissionId)
+            .OnDelete(DeleteBehavior.Restrict);
 
-            //relacion de mucho a muchos 
+            //relacion de mucho a muchos
             modelBuilder.Entity<FormModule>()
             .HasKey(fm => new { fm.FormId, fm.ModuleId });
 
             modelBuilder.Entity<FormModule>()
             .HasOne(fm => fm.form)
             .WithMany(f => f.formModules)
-            .HasForeignKey(fm => fm.FormId);
+            .HasForeignKey(fm => fm.FormId)
+            .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<FormModule>()
             .HasOne(fm => fm.module)
             .WithMany(m => m.formModules)
-            .HasForeignKey(fm => fm.ModuleId ); 
+            .HasForeignKey(fm => fm.ModuleId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+            // Relación RefreshToken con User
+            modelBuilder.Entity<RefreshToken>()
+            .HasOne(rt => rt.User)
+            .WithMany()
+            .HasForeignKey(rt => rt.UserId);
         }
     }
 }

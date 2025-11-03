@@ -1,30 +1,38 @@
 namespace Data.Implementations.Base;
 
+using AutoMapper;
 using Data.Interfaces.Base;
+using Entity.Dto;
 using Entity.Model;
 using Entity.Context;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
-/// Clase abstracta para poder sobrescribir métodos e incluir nuevos métodos sin cambiar la interfaz
+/// Clase abstracta para operaciones CRUD con soporte para DTOs y AutoMapper
+/// T = Entidad de base de datos
+/// D = DTO (Data Transfer Object)
 /// </summary>
-public abstract class ABaseData<T> : IBaseData<T> where T : Base
+public abstract class ABaseData<T, D> : IBaseData<T, D>
+    where T : Base
+    where D : BaseDto
 {
     protected readonly ApplicationDbContext _context;
     protected readonly DbSet<T> _dbSet;
+    protected readonly IMapper _mapper;
 
-    protected ABaseData(ApplicationDbContext context)
+    protected ABaseData(ApplicationDbContext context, IMapper mapper)
     {
         _context = context;
         _dbSet = context.Set<T>();
+        _mapper = mapper;
     }
 
     // Métodos abstractos que deben ser implementados por las clases derivadas
-    public abstract Task<T> GetByIdAsync(int id);
-    public abstract Task<IEnumerable<T>> GetAllAsync();
-    public abstract Task CreateAsync(T entity);
-    public abstract Task UpdateAsync(T entity);
-    public abstract Task PatchAsync(int id, T entity);
+    public abstract Task<D> GetByIdAsync(int id);
+    public abstract Task<IEnumerable<D>> GetAllAsync();
+    public abstract Task<D> CreateAsync(D dto);
+    public abstract Task UpdateAsync(int id, D dto);
+    public abstract Task PatchAsync(int id, D dto);
     public abstract Task DeleteLogicAsync(int id);
     public abstract Task DeletePermanentAsync(int id);
 }

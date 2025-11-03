@@ -11,11 +11,11 @@ using Microsoft.Extensions.Logging;
 /// Capa de negocio para la entidad User.
 /// Hereda de BaseBusiness y puede extender la lógica con reglas específicas.
 /// </summary>
-public class UserBusiness : BaseBusiness<User>, IUserBusiness
+public class UserBusiness : BaseBusiness<User, UserDto>, IUserBusiness
 {
     private readonly IUserData _userData; // Interfaz específica de datos
 
-    public UserBusiness(IUserData userData, ILogger<UserBusiness> logger)
+    public UserBusiness(IUserData userData, ILogger<BaseBusiness<User, UserDto>> logger)
         : base(userData, logger)
     {
         _userData = userData;

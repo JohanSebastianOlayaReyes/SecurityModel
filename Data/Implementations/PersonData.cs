@@ -1,16 +1,15 @@
+using AutoMapper;
 using Data.Implementations.Base;
 using Data.Interfaces;
 using Entity.Context;
+using Entity.Dto;
 using Entity.Model;
 
 namespace Data.Implementations;
 
-public class PersonData : BaseData<Person>, IPersonData
+public class PersonData : BaseData<Person, PersonDto>, IPersonData
 {
-    public PersonData(ApplicationDbContext context) : base(context)
-    {
+    public PersonData(ApplicationDbContext context, IMapper mapper) : base(context, mapper) { }
 
-    }
-    
-    // metodos especificos 
+    // métodos específicos
 }
